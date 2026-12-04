@@ -3200,6 +3200,19 @@ th[aria-sort="descending"] {
   width: 230px;
   max-width: 100%;
 }
+
+/* Netlify injects this isolated branding frame outside the application tree. */
+iframe#nl-badge-frame[title="Powered by Netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.monthly-category-details {
+  scroll-margin-top: 90px;
+}
+.category-transactions {
+  border-top: 1px solid var(--line);
+}
 .report-scope label {
   margin-bottom: 0;
 }

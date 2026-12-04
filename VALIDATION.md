@@ -40,3 +40,9 @@ The supplied production log showed a successful Next.js build followed by upload
 
 - Replaced overlapping report summaries and the tuition/debt table with all-time revenue/cost/profit totals and a matching sortable monthly breakdown. Optional monthly scope uses accounting month consistently. Regression checks reconcile monthly rows to totals, ignore voids and cover legacy profit and differing transaction dates.
 - Browser QA with synthetic data verified all-time totals, monthly scope (including a negative profit), and equal-width stacked class actions with a measured 12px gap. Temporary fixtures were removed, and no database changes were made.
+
+## Monthly category drill-down and Netlify badge
+
+- Inspected the live site's injected branding iframe (`nl-badge-frame`, title `Powered by Netlify`) and added a narrowly scoped global CSS hide rule, without hiding other frames.
+- Browser QA verified the matching injected-frame fixture has `display: none` and no visible geometry, opening November categories excludes December entries, and the Sân bãi category opens only its own transaction.
+- Regression checks reconcile category revenue/cost/profit/count to monthly totals, including combined sale cost, legacy margin, missing dates, voided entries and accounting-month filtering. Temporary QA fixtures were removed; no database writes were made.

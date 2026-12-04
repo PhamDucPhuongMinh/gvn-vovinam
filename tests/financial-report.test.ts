@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { financialReport } from "../src/lib/financial-report";
+import {
+  financialReport,
+  monthlyCategories,
+} from "../src/lib/financial-report";
 import type { Entry } from "../src/lib/types";
 
 const entries: Entry[] = [
@@ -102,4 +105,34 @@ test("monthly report uses accounting month consistently with its cards and table
   assert.equal(empty.cost, 0);
   assert.equal(empty.profit, 0);
   assert.deepEqual(empty.rows, []);
+});
+
+test("category totals reconcile with month totals and transactions retain their dates", () => {
+  const report = financialReport(entries, "2026-10");
+  const before = JSON.stringify(entries);
+  const categories = monthlyCategories(entries, "2026-10");
+  assert.equal(
+    categories.reduce((sum, category) => sum + category.count, 0),
+    report.count,
+  );
+  for (const key of ["revenue", "cost", "profit"] as const)
+    assert.equal(
+      categories.reduce((sum, category) => sum + category[key], 0),
+      report[key],
+    );
+  const sales = categories.find(
+    (category) => category.category === "Bán hàng",
+  )!;
+  assert.equal(sales.revenue, 400000);
+  assert.equal(sales.cost, 200000);
+  assert.equal(sales.profit, 230000);
+  assert.equal(sales.transactions.length, 2);
+  assert.equal(
+    categories.find((category) => category.category === "Chi phí")!
+      .transactions[0].date,
+    "2026-11-01",
+  );
+  assert.deepEqual(monthlyCategories(entries, "2027-01"), []);
+  assert.equal(monthlyCategories(entries, "2026-11")[0].count, 1);
+  assert.equal(JSON.stringify(entries), before);
 });

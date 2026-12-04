@@ -2,6 +2,7 @@
 import useSessionMonitor, { sessionExpired } from "./useSessionMonitor";
 import { useToast, useErrorToast } from "./ToastProvider";
 import { financialReport } from "@/lib/financial-report";
+import MonthlyCategoryDetails from "./MonthlyCategoryDetails";
 import SortableTable from "./SortableTable";
 import SearchSelect from "./SearchSelect";
 import { useCallback, useEffect, useState } from "react";
@@ -158,6 +159,9 @@ export default function Dashboard() {
     setDialog(null);
   });
   const [reportScope, setReportScope] = useState("all");
+  const [reportMonthDetails, setReportMonthDetails] = useState<string | null>(
+    null,
+  );
   const [classRoster, setClassRoster] = useState<string | null>(null);
   const close = useCallback(() => setDialog(null), []);
   const load = useCallback(async () => {
@@ -1611,7 +1615,10 @@ export default function Dashboard() {
                       <SearchSelect
                         aria-label="Phạm vi báo cáo"
                         value={reportScope}
-                        onChange={(event) => setReportScope(event.target.value)}
+                        onChange={(event) => {
+                          setReportScope(event.target.value);
+                          setReportMonthDetails(null);
+                        }}
                       >
                         <option value="all">Toàn bộ thời gian</option>
                         <option value="month">Theo tháng</option>
@@ -1660,7 +1667,10 @@ export default function Dashboard() {
                 <div className="panel-head">
                   <div>
                     <h2>Doanh thu – Chi phí – Lợi nhuận theo tháng</h2>
-                    <p>Cùng phạm vi và cách tính với các tổng phía trên.</p>
+                    <p>
+                      Chọn “Xem danh mục” để xem chi tiết thu–chi của từng
+                      tháng.
+                    </p>
                   </div>
                 </div>
                 {report.rows.length ? (
@@ -1672,6 +1682,7 @@ export default function Dashboard() {
                           <th>Doanh thu</th>
                           <th>Chi phí</th>
                           <th>Lợi nhuận</th>
+                          <th>Thao tác</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1695,6 +1706,27 @@ export default function Dashboard() {
                             >
                               {money(row.profit)}
                             </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="table-action"
+                                aria-expanded={
+                                  reportMonthDetails === row.period
+                                }
+                                aria-controls="monthly-category-details"
+                                onClick={() =>
+                                  setReportMonthDetails(
+                                    reportMonthDetails === row.period
+                                      ? null
+                                      : row.period,
+                                  )
+                                }
+                              >
+                                {reportMonthDetails === row.period
+                                  ? "Ẩn danh mục"
+                                  : "Xem danh mục"}
+                              </button>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -1707,6 +1739,17 @@ export default function Dashboard() {
                   />
                 )}
               </section>
+              {reportMonthDetails &&
+                report.rows.some(
+                  (row) => row.period === reportMonthDetails,
+                ) && (
+                  <MonthlyCategoryDetails
+                    key={reportMonthDetails}
+                    entries={s.entries}
+                    month={reportMonthDetails}
+                    close={() => setReportMonthDetails(null)}
+                  />
+                )}
             </>
           )}
           {tab === "settings" && (

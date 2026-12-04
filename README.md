@@ -68,6 +68,8 @@ Nếu build thành công nhưng tất cả route trả 404: kiểm tra log có c
 - Các bảng cho phép bấm tiêu đề cột để sắp xếp tăng/giảm; cột thao tác không sắp xếp. Số tiền và ngày/tháng được so sánh theo giá trị, không theo chuỗi hiển thị.
 - Danh sách võ sinh hiển thị lớp đang học. Mỗi lớp có nút “Xem danh sách võ sinh”, bao gồm các hồ sơ thuộc lớp và trạng thái đang học/đã nghỉ.
 - Trang Báo cáo mặc định hiển thị tổng doanh thu, chi phí và lợi nhuận toàn bộ thời gian; có thể chuyển sang phạm vi theo tháng. Bảng chi tiết theo tháng dùng cùng phạm vi và tháng hạch toán với ba tổng, loại giao dịch đã hủy. Lợi nhuận bán hàng lịch sử được giải thích riêng khi dữ liệu chỉ có lãi/lỗ thuần.
+- Mỗi tháng có nút “Xem danh mục” để xem số giao dịch, doanh thu, chi phí và lợi nhuận của từng danh mục; chọn “Xem giao dịch” để mở các khoản bên trong. Tất cả các bảng chi tiết này hỗ trợ sắp xếp.
+- CSS toàn ứng dụng ẩn đúng iframe `nl-badge-frame` có tiêu đề “Powered by Netlify” do nền tảng chèn, áp dụng cả trang giới thiệu và dashboard.
 
 - API quản trị xác thực bằng JWT HS256 trong cookie HttpOnly, SameSite Strict, Secure trên production; phiên 8 giờ. Kiểm tra Origin cho các thao tác ghi.
 - Giới hạn số lần đăng nhập và đăng ký theo IP/cửa sổ 15 phút; MongoDB lưu bộ đếm có TTL trên production. Netlify ưu tiên header IP do nền tảng cung cấp.
