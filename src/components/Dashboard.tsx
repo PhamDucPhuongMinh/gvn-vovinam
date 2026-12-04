@@ -1072,12 +1072,6 @@ export default function Dashboard() {
           )}
           {tab === "finance" && (
             <>
-              <div className="admin-note warning">
-                “Lợi nhuận bán hàng lịch sử” là lợi nhuận sau chi phí nhập hàng,
-                chưa có doanh thu. Tổng sổ giữ đúng bảng cũ; không dùng làm số
-                dư tiền mặt. Giao dịch thiếu ngày cần bổ sung để báo cáo theo
-                ngày chính xác.
-              </div>
               <section className="panel">
                 <div className="table-toolbar">
                   <div className="search-field">
