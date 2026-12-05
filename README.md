@@ -69,6 +69,7 @@ Nếu build thành công nhưng tất cả route trả 404: kiểm tra log có c
 - Danh sách võ sinh hiển thị lớp đang học. Mỗi lớp có nút “Xem danh sách võ sinh”, bao gồm các hồ sơ thuộc lớp và trạng thái đang học/đã nghỉ.
 - Trang Báo cáo mặc định hiển thị tổng doanh thu, chi phí và lợi nhuận toàn bộ thời gian; có thể chuyển sang phạm vi theo tháng. Bảng chi tiết theo tháng dùng cùng phạm vi và tháng hạch toán với ba tổng, loại giao dịch đã hủy. Lợi nhuận bán hàng lịch sử được giải thích riêng khi dữ liệu chỉ có lãi/lỗ thuần.
 - Mỗi tháng có nút “Xem danh mục” để xem số giao dịch, doanh thu, chi phí và lợi nhuận của từng danh mục; chọn “Xem giao dịch” để mở các khoản bên trong. Tất cả các bảng chi tiết này hỗ trợ sắp xếp.
+- Các khoản thu học phí, tiền khác và bán hàng có hình thức nhận tiền Tiền mặt / Ngân hàng, mặc định Ngân hàng và có thể chỉnh sửa. Báo cáo tổng, từng tháng, từng danh mục và chi tiết giao dịch thể hiện rõ hai nguồn; tổng hai nguồn bằng doanh thu. Giao dịch cũ chưa có hình thức được chuẩn hóa thành Ngân hàng. Chạy `node --env-file=.env.local scripts/backfill-payment-method.mjs` để xem trước, thêm `--execute` để lưu các nhãn còn thiếu với kiểm tra revision và nhật ký.
 - CSS toàn ứng dụng ẩn đúng iframe `nl-badge-frame` có tiêu đề “Powered by Netlify” do nền tảng chèn, áp dụng cả trang giới thiệu và dashboard.
 
 - API quản trị xác thực bằng JWT HS256 trong cookie HttpOnly, SameSite Strict, Secure trên production; phiên 8 giờ. Kiểm tra Origin cho các thao tác ghi.

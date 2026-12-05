@@ -46,3 +46,10 @@ The supplied production log showed a successful Next.js build followed by upload
 - Inspected the live site's injected branding iframe (`nl-badge-frame`, title `Powered by Netlify`) and added a narrowly scoped global CSS hide rule, without hiding other frames.
 - Browser QA verified the matching injected-frame fixture has `display: none` and no visible geometry, opening November categories excludes December entries, and the Sân bãi category opens only its own transaction.
 - Regression checks reconcile category revenue/cost/profit/count to monthly totals, including combined sale cost, legacy margin, missing dates, voided entries and accounting-month filtering. Temporary QA fixtures were removed; no database writes were made.
+
+## Cash and bank receipts
+
+- Added validated cash/bank receipt methods to tuition, other income and sales forms, including editing and audit snapshots. Revenue summaries split cash and bank consistently at total/month/category levels; transaction tables and CSV identify the method.
+- Backfilled all 173 existing database entries with bank where missing. The revision-guarded update records an audit entry and verifies transaction content apart from the added field is unchanged. No amounts, dates or tuition allocations were edited.
+- Browser QA with isolated synthetic data verified bank fallback for an older receipt, cash/bank totals and transaction labels, and a tuition form submitting `paymentMethod: cash`. Temporary QA code was removed.
+- New regression cases cover idempotent migration preserving cash, prepayments counted once, revenue reconciliation, method edits/voids and rejection of invalid methods.

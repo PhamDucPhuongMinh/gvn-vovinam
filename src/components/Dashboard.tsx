@@ -2,6 +2,7 @@
 import useSessionMonitor, { sessionExpired } from "./useSessionMonitor";
 import { useToast, useErrorToast } from "./ToastProvider";
 import { financialReport } from "@/lib/financial-report";
+import { isRevenueEntry, paymentMethodLabel } from "@/lib/payment-method";
 import MonthlyCategoryDetails from "./MonthlyCategoryDetails";
 import SortableTable from "./SortableTable";
 import SearchSelect from "./SearchSelect";
@@ -310,6 +311,7 @@ export default function Dashboard() {
         "Loại",
         "Danh mục",
         "Nội dung",
+        "Hình thức nhận tiền",
         "Số tiền",
         "Giá nhập",
         "Đã hủy",
@@ -322,6 +324,7 @@ export default function Dashboard() {
         e.kind,
         e.category,
         e.description,
+        isRevenueEntry(e) ? paymentMethodLabel(e.paymentMethod) : "",
         e.amount,
         e.cost || "",
         e.voided ? "Có" : "Không",
@@ -1115,6 +1118,7 @@ export default function Dashboard() {
                           <th>Nội dung</th>
                           <th>Danh mục</th>
                           <th>Giá trị sổ</th>
+                          <th>Hình thức nhận tiền</th>
                           <th>Trạng thái</th>
                           <th>Thao tác</th>
                         </tr>
@@ -1169,6 +1173,11 @@ export default function Dashboard() {
                               data-sort-value={sourceValue(e)}
                             >
                               {money(sourceValue(e))}
+                            </td>
+                            <td>
+                              {isRevenueEntry(e)
+                                ? paymentMethodLabel(e.paymentMethod)
+                                : "—"}
                             </td>
                             <td>
                               {e.voided ? (
@@ -1626,6 +1635,14 @@ export default function Dashboard() {
                       <small>Tổng doanh thu</small>
                       <b>{money(report.revenue)}</b>
                       <span>Học phí, tiền khác và bán hàng</span>
+                      <div className="receipt-split">
+                        <small>
+                          Tiền mặt: {money(report.paymentMethods.cash)}
+                        </small>
+                        <small>
+                          Ngân hàng: {money(report.paymentMethods.bank)}
+                        </small>
+                      </div>
                     </div>
                     <div>
                       <small>Tổng chi phí</small>
@@ -1690,6 +1707,12 @@ export default function Dashboard() {
                               data-sort-value={row.revenue}
                             >
                               {money(row.revenue)}
+                              <small className="transaction-notes">
+                                Tiền mặt: {money(row.paymentMethods.cash)}
+                              </small>
+                              <small className="transaction-notes">
+                                Ngân hàng: {money(row.paymentMethods.bank)}
+                              </small>
                             </td>
                             <td className="currency" data-sort-value={row.cost}>
                               {money(row.cost)}
@@ -1923,6 +1946,7 @@ export default function Dashboard() {
                                 [
                                   ["description", "Nội dung"],
                                   ["notes", "Ghi chú"],
+                                  ["paymentMethod", "Hình thức nhận tiền"],
                                   ["category", "Danh mục"],
                                   ["amount", "Số tiền"],
                                   ["cost", "Giá nhập"],
@@ -1935,12 +1959,20 @@ export default function Dashboard() {
                                   <td>
                                     {key === "amount" || key === "cost"
                                       ? money(Number(a.before?.[key] || 0))
-                                      : String(a.before?.[key] || "—")}
+                                      : key === "paymentMethod"
+                                        ? paymentMethodLabel(
+                                            a.before?.paymentMethod,
+                                          )
+                                        : String(a.before?.[key] || "—")}
                                   </td>
                                   <td>
                                     {key === "amount" || key === "cost"
                                       ? money(Number(a.after?.[key] || 0))
-                                      : String(a.after?.[key] || "—")}
+                                      : key === "paymentMethod"
+                                        ? paymentMethodLabel(
+                                            a.after?.paymentMethod,
+                                          )
+                                        : String(a.after?.[key] || "—")}
                                   </td>
                                 </tr>
                               ))}

@@ -3,6 +3,7 @@ import type { ClubState, Entry, Student } from "./types";
 import { sanitizePostHTML } from "./rich-text";
 import { BELTS } from "./constants";
 import { splitTuition } from "./tuition";
+import { PAYMENT_METHODS, paymentMethodLabel } from "./payment-method";
 import { outstanding } from "./finance";
 import { currentMonth, today, uid } from "./utils";
 const text = z.string().trim().max(5000);
@@ -171,6 +172,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
         date,
         description: text.default(""),
         notes: text.default(""),
+        paymentMethod: z.enum(PAYMENT_METHODS).default("bank"),
       })
       .parse(d);
     const student = s.students.find((x) => x.id === value.studentId);
@@ -244,6 +246,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
       category: "Học phí",
       description: value.description || `Học phí ${student.name}`,
       notes: value.notes,
+      paymentMethod: value.paymentMethod,
       studentId: student.id,
       amount,
       date: value.date,
@@ -253,7 +256,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
     audit(
       s,
       "Thu học phí",
-      `${student.name}: ${amount}đ / ${value.months} tháng`,
+      `${student.name}: ${amount}đ / ${value.months} tháng · ${paymentMethodLabel(value.paymentMethod)}`,
     );
     return;
   }
@@ -278,6 +281,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
         category: required,
         description: required,
         notes: text.optional(),
+        paymentMethod: z.enum(PAYMENT_METHODS).default("bank"),
         amount: money,
         date,
         month,
@@ -311,6 +315,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
         category: required,
         description: required,
         notes: text.optional(),
+        paymentMethod: z.enum(PAYMENT_METHODS).optional(),
         amount: z.number().int().min(-1_000_000_000).max(1_000_000_000),
         date: z.union([date, z.literal("")]),
         month,
@@ -397,6 +402,7 @@ export function applyCommand(s: ClubState, raw: unknown) {
       category: value.category,
       description: value.description,
       notes: value.notes ?? edited.notes,
+      paymentMethod: value.paymentMethod ?? edited.paymentMethod ?? "bank",
       amount: value.amount,
       date: value.date,
       month: value.month,

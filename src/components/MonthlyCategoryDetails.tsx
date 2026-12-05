@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Entry } from "@/lib/types";
 import { monthlyCategories } from "@/lib/financial-report";
 import { financialTotals } from "@/lib/finance";
+import { isRevenueEntry, paymentMethodLabel } from "@/lib/payment-method";
 import { money, monthLabel, displayDate } from "@/lib/utils";
 import SortableTable from "./SortableTable";
 
@@ -57,6 +58,12 @@ export default function MonthlyCategoryDetails({
                   <td data-sort-value={group.count}>{group.count}</td>
                   <td data-sort-value={group.revenue}>
                     {money(group.revenue)}
+                    <small className="transaction-notes">
+                      Tiền mặt: {money(group.paymentMethods.cash)}
+                    </small>
+                    <small className="transaction-notes">
+                      Ngân hàng: {money(group.paymentMethods.bank)}
+                    </small>
                   </td>
                   <td data-sort-value={group.cost}>{money(group.cost)}</td>
                   <td
@@ -101,6 +108,7 @@ export default function MonthlyCategoryDetails({
                 <tr>
                   <th>Ngày giao dịch</th>
                   <th>Nội dung</th>
+                  <th>Hình thức nhận tiền</th>
                   <th>Doanh thu</th>
                   <th>Chi phí</th>
                   <th>Lợi nhuận</th>
@@ -127,6 +135,11 @@ export default function MonthlyCategoryDetails({
                             phí gốc.
                           </small>
                         )}
+                      </td>
+                      <td>
+                        {isRevenueEntry(entry)
+                          ? paymentMethodLabel(entry.paymentMethod)
+                          : "—"}
                       </td>
                       <td data-sort-value={totals.revenue}>
                         {money(totals.revenue)}

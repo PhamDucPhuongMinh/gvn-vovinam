@@ -3213,6 +3213,15 @@ iframe#nl-badge-frame[title="Powered by Netlify"] {
 .category-transactions {
   border-top: 1px solid var(--line);
 }
+.receipt-split {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.report-totals .receipt-split small {
+  margin: 0;
+  line-height: 1.5;
+}
 .report-scope label {
   margin-bottom: 0;
 }

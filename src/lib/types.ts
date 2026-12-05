@@ -18,6 +18,7 @@ export type Bill = {
   month: string;
   amount: number;
 };
+export type PaymentMethod = "cash" | "bank";
 export type Entry = {
   id: string;
   kind:
@@ -25,6 +26,7 @@ export type Entry = {
   category: string;
   description: string;
   notes?: string;
+  paymentMethod?: PaymentMethod;
   amount: number;
   date: string;
   month: string;

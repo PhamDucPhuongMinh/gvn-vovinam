@@ -1,6 +1,9 @@
 import type { ClubState } from "./types";
-// Idempotent: fill only missing belts, never reset a recorded exam/promotion.
+// Idempotent: fill missing defaults, preserving explicit payment methods and promotions.
 export function migrateState(state: ClubState): ClubState {
+  for (const entry of state.entries) {
+    if (!entry.paymentMethod) entry.paymentMethod = "bank";
+  }
   for (const student of state.students) {
     if (!student.belt?.trim()) {
       const passed = state.exams

@@ -1,5 +1,6 @@
 import type { Entry } from "./types";
 import { financialTotals } from "./finance";
+import { revenueByPaymentMethod } from "./payment-method";
 
 export function monthlyCategories(entries: Entry[], month: string) {
   const groups = new Map<string, Entry[]>();
@@ -15,6 +16,7 @@ export function monthlyCategories(entries: Entry[], month: string) {
       category,
       count: transactions.length,
       ...financialTotals(transactions),
+      paymentMethods: revenueByPaymentMethod(transactions),
       transactions: transactions
         .slice()
         .sort((a, b) => b.date.localeCompare(a.date)),
@@ -32,9 +34,13 @@ export function financialReport(entries: Entry[], month?: string) {
   const rows = periods.map((period) => ({
     period,
     ...financialTotals(selected.filter((entry) => entry.month === period)),
+    paymentMethods: revenueByPaymentMethod(
+      selected.filter((entry) => entry.month === period),
+    ),
   }));
   return {
     ...financialTotals(selected),
+    paymentMethods: revenueByPaymentMethod(selected),
     rows,
     count: selected.length,
     legacyProfit: selected
