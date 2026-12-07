@@ -4,6 +4,7 @@ import { overviewMonth } from "@/lib/overview-month";
 import { money, monthLabel } from "@/lib/utils";
 import { outstanding } from "@/lib/finance";
 import SortableTable from "./SortableTable";
+import MonthlyTransactions from "./MonthlyTransactions";
 
 type Slice = { key: string; label: string; amount: number; color: string };
 function BreakdownPie({
@@ -144,6 +145,7 @@ export default function OverviewMonthDetails({
             ? " Dữ liệu chỉ có lợi nhuận lịch sử không được suy thành khoản thu hoặc chi."
             : ""}
         </p>
+        <MonthlyTransactions key={period} state={state} period={period} />
         <div className="month-roster-heading">
           <h3>Danh sách học viên theo lớp</h3>
           <p>

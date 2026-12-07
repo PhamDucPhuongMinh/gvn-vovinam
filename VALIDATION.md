@@ -68,3 +68,8 @@ The supplied production log showed a successful Next.js build followed by upload
 - Monthly overview now shows three pies: income by category, expenses by category, and receipts by cash/bank. Each category pie calculates percentages against its own total.
 - Regression checks reconcile the two category totals independently to revenue and costs, including combined sales costs, voided transactions and legacy records without gross amounts.
 - Three-column desktop layout stacks the cards at widths of 1100px or below.
+
+## Monthly transaction detail filters
+
+- Added a sortable transaction table under the monthly pies, with searchable category/payment controls, accent-insensitive text search, direction and date-range filters, reset and explicit empty state. Filters reset on month change and affect only the table and its totals.
+- Regression coverage checks accounting month versus transaction date, inclusive range boundaries, missing dates, bank defaults, void exclusion, learner/notes search and combined sales with both revenue and costs.

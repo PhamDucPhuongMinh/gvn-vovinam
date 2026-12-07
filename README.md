@@ -106,3 +106,5 @@ Bộ kiểm thử dùng dữ liệu giả độc lập, tập trung vào học p
 - Chèn video YouTube, Vimeo, MP4/WebM/OGG để phát trong bài. Video nhúng có liên kết mở tại nguồn; Facebook/TikTok hiển thị liên kết tới nguồn. Khả năng phát nhúng còn tùy giới hạn của video và nhà cung cấp.
 - Bài mới lưu `bodyFormat: html`; bài cũ không có thuộc tính này tiếp tục là văn bản thuần và được chuyển đổi an toàn khi mở trình soạn thảo.
 - Thư viện video có trường thumbnail riêng (URL hoặc tải ảnh). Thumbnail được hiển thị ở cả dashboard và website, nhấn vào sẽ mở video gốc. Video cũ chưa có thumbnail vẫn có nút xem video.
+
+- Bảng giao dịch trong chi tiết tháng: tìm nội dung/võ sinh/ghi chú (không phân biệt dấu), lọc Thu/Chi, loại khoản, Tiền mặt/Ngân hàng và khoảng ngày giao dịch. Tổng Doanh thu – Chi phí – Lợi nhuận theo kết quả lọc; biểu đồ không đổi. Đổi tháng sẽ xóa bộ lọc.
