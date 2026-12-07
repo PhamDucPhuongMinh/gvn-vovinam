@@ -215,12 +215,15 @@ export default function AdminDialog({
     );
   }
   function receiptMethodField() {
+    const label = ["expense", "purchase"].includes(entryKind)
+      ? "Hình thức chi tiền"
+      : "Hình thức nhận tiền";
     return (
       <label>
-        <FieldLabel>Hình thức nhận tiền</FieldLabel>
+        <FieldLabel>{label}</FieldLabel>
         <SearchSelect
           name="paymentMethod"
-          aria-label="Hình thức nhận tiền"
+          aria-label={label}
           defaultValue={val("paymentMethod", "bank")}
           required
         >
@@ -594,7 +597,7 @@ export default function AdminDialog({
                     ? "Tên hàng / nội dung"
                     : "Nội dung",
                 )}
-                {["income", "sale"].includes(entryKind) && receiptMethodField()}
+                {receiptMethodField()}
                 {input(
                   "amount",
                   entryKind === "purchase"
@@ -670,8 +673,7 @@ export default function AdminDialog({
               </label>
               {input("description", "Nội dung")}
               {area("notes", "Ghi chú", 2)}
-              {["tuition", "income", "sale"].includes(entryKind) &&
-                receiptMethodField()}
+              {entryKind !== "legacy_margin" && receiptMethodField()}
               {entryKind === "expense" ? (
                 <label>
                   <FieldLabel>Danh mục chi phí</FieldLabel>

@@ -53,3 +53,10 @@ The supplied production log showed a successful Next.js build followed by upload
 - Backfilled all 173 existing database entries with bank where missing. The revision-guarded update records an audit entry and verifies transaction content apart from the added field is unchanged. No amounts, dates or tuition allocations were edited.
 - Browser QA with isolated synthetic data verified bank fallback for an older receipt, cash/bank totals and transaction labels, and a tuition form submitting `paymentMethod: cash`. Temporary QA code was removed.
 - New regression cases cover idempotent migration preserving cash, prepayments counted once, revenue reconciliation, method edits/voids and rejection of invalid methods.
+
+## Overview monthly drill-down
+
+- Financial columns now control the shared report month, including click and Enter/Space; the chart window stays anchored until the top datepicker changes it. The detail link scrolls to the month detail section.
+- Monthly detail shows separate receipt and expense pies, including amounts and percentages for cash/bank, plus sortable class-grouped student lists. Enrollment/leaving months determine inclusion; class membership is explicitly current-profile data, not a historical snapshot.
+- Browser QA with synthetic data verified November selection from a December chart updates the datepicker, detail totals/pies and excludes the December enrollee. Changing the datepicker back restores December values and both learners. Empty expense data renders an explicit empty state. No database writes were made and the temporary route was removed.
+- Regression cases reconcile receipt/cost splits to financial totals, including combined sales, purchases, voids, accounting periods, missing method defaults and roster join/leave boundaries.

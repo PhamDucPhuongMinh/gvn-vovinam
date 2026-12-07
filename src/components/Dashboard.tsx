@@ -14,6 +14,7 @@ import VideoThumbnail from "./VideoThumbnail";
 import { postExcerpt } from "@/lib/post-content";
 import Brand from "./Brand";
 import DateInput from "./DateInput";
+import OverviewMonthDetails from "./OverviewMonthDetails";
 import FinancialChart from "./FinancialChart";
 import {
   LayoutDashboard,
@@ -152,6 +153,7 @@ export default function Dashboard() {
     [contentTab, setContentTab] = useState("posts"),
     [mobile, setMobile] = useState(false),
     [dialog, setDialog] = useState<DialogSpec | null>(null);
+  const [chartWindowEnd, setChartWindowEnd] = useState(currentMonth());
   const [showInactiveBilling, setShowInactiveBilling] = useState(false);
   const notify = useToast();
   useErrorToast(error);
@@ -545,7 +547,12 @@ export default function Dashboard() {
                       label="Tháng báo cáo"
                       mode="month"
                       value={period}
-                      onChange={(v) => v && setPeriod(v)}
+                      onChange={(v) => {
+                        if (v) {
+                          setPeriod(v);
+                          setChartWindowEnd(v);
+                        }
+                      }}
                       required
                     />
                   </label>
@@ -677,13 +684,25 @@ export default function Dashboard() {
                     </div>
                     <button
                       className="text-link"
-                      onClick={() => navigate("reports")}
+                      onClick={() =>
+                        document
+                          .getElementById("overview-month-detail")
+                          ?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          })
+                      }
                     >
                       Chi tiết <ChevronRight size={13} />
                     </button>
                   </div>
                   <div className="panel-body">
-                    <FinancialChart state={s} period={period} />
+                    <FinancialChart
+                      state={s}
+                      period={period}
+                      endPeriod={chartWindowEnd}
+                      onPeriodChange={setPeriod}
+                    />
                   </div>
                 </section>
                 <section className="panel">
@@ -729,21 +748,7 @@ export default function Dashboard() {
                   </div>
                 </section>
               </div>
-              <section className="panel">
-                <div className="panel-head">
-                  <div>
-                    <h2>Võ sinh câu lạc bộ</h2>
-                    <p>Hồ sơ và tình hình học phí tháng {monthLabel(period)}</p>
-                  </div>
-                  <button
-                    className="text-link"
-                    onClick={() => navigate("students")}
-                  >
-                    Xem tất cả <ChevronRight size={13} />
-                  </button>
-                </div>
-                {studentsTable(active.slice(0, 6), true)}
-              </section>
+              <OverviewMonthDetails state={s} period={period} />
             </>
           )}
           {tab === "students" && (

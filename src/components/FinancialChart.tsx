@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import type { ClubState } from "@/lib/types";
 import { financialChartData } from "@/lib/financial-chart";
 import { money, monthLabel } from "@/lib/utils";
@@ -7,15 +6,19 @@ import { money, monthLabel } from "@/lib/utils";
 export default function FinancialChart({
   state,
   period,
+  endPeriod,
+  onPeriodChange,
 }: {
   state: ClubState;
   period: string;
+  endPeriod: string;
+  onPeriodChange: (period: string) => void;
 }) {
   const { points, maximum, minimum, span, empty } = financialChartData(
     state,
-    period,
+    endPeriod,
   );
-  const [selected, setSelected] = useState(5);
+  const selected = points.findIndex((point) => point.period === period);
   const width = 620,
     left = 62,
     right = 12,
@@ -24,7 +27,7 @@ export default function FinancialChart({
   const slot = (width - left - right) / points.length;
   const y = (value: number) => top + ((maximum - value) / span) * height;
   const baseline = y(0);
-  const active = points[selected];
+  const active = points[selected] || points[points.length - 1];
   const compact = new Intl.NumberFormat("vi-VN", {
     notation: "compact",
     maximumFractionDigits: 1,
@@ -56,14 +59,14 @@ export default function FinancialChart({
       </div>
       {empty ? (
         <div className="chart-empty" role="status">
-          Chưa có giao dịch trong 6 tháng đến {monthLabel(period)}.
+          Chưa có giao dịch trong 6 tháng đến {monthLabel(endPeriod)}.
         </div>
       ) : (
         <svg
           viewBox={`0 0 ${width} 222`}
           className="financial-chart-svg"
           role="group"
-          aria-label="Biểu đồ doanh thu, chi phí và lợi nhuận sáu tháng. Chọn một tháng để xem số tiền."
+          aria-label="Biểu đồ doanh thu, chi phí và lợi nhuận sáu tháng. Chọn một tháng để xem báo cáo chi tiết."
         >
           {ticks.map((tick) => (
             <g key={tick}>
@@ -96,13 +99,11 @@ export default function FinancialChart({
                 tabIndex={0}
                 aria-label={label}
                 aria-pressed={selected === index}
-                onMouseEnter={() => setSelected(index)}
-                onFocus={() => setSelected(index)}
-                onClick={() => setSelected(index)}
+                onClick={() => onPeriodChange(point.period)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
-                    setSelected(index);
+                    onPeriodChange(point.period);
                   } else if (
                     event.key === "ArrowLeft" ||
                     event.key === "ArrowRight"
@@ -188,8 +189,8 @@ export default function FinancialChart({
         </div>
       )}
       <p className="chart-foot">
-        Dữ liệu bán hàng cũ chỉ có lợi nhuận, nên doanh thu và chi phí lịch sử
-        chưa đầy đủ. Lợi nhuận âm hiển thị dưới mốc 0.
+        Bấm cột tháng hoặc dùng Enter để xem báo cáo chi tiết. Lợi nhuận âm hiển
+        thị dưới mốc 0.
       </p>
     </div>
   );

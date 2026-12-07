@@ -12,3 +12,18 @@ export function revenueByPaymentMethod(entries: Entry[]) {
   }
   return totals;
 }
+
+export function expenseByPaymentMethod(entries: Entry[]) {
+  const totals = { cash: 0, bank: 0 };
+  for (const entry of entries) {
+    if (entry.voided) continue;
+    const amount =
+      entry.kind === "expense" || entry.kind === "purchase"
+        ? entry.amount
+        : entry.kind === "sale"
+          ? entry.cost || 0
+          : 0;
+    totals[entry.paymentMethod === "cash" ? "cash" : "bank"] += amount;
+  }
+  return totals;
+}

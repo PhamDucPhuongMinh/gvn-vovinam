@@ -3247,3 +3247,85 @@ iframe#nl-badge-frame[title="Powered by Netlify"] {
   margin-top: 10px;
   color: var(--muted);
 }
+
+.payment-pie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.payment-pie-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.payment-pie-card h3 {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.payment-pie-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.payment-pie {
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.payment-pie.empty {
+  background: #e8edf3;
+}
+.payment-pie-legend {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+.payment-pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.payment-pie-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.payment-pie-legend .cash {
+  background: #0063cd;
+}
+.payment-pie-legend .bank {
+  background: #d49721;
+}
+.payment-pie-legend small {
+  color: var(--muted);
+}
+.month-roster-heading {
+  margin: 24px 0 16px;
+}
+.month-roster-heading p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.month-class-roster {
+  margin-top: 18px;
+}
+.month-class-roster h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .payment-pie-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.overview-month-detail {
+  scroll-margin-top: 85px;
+}
