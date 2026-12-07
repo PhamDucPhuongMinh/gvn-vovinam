@@ -73,10 +73,62 @@ test("monthly pie totals match income and costs, including purchases, combined s
   );
   assert.equal(detail.receipts.cash + detail.receipts.bank, totals.revenue);
   assert.equal(detail.expenses.cash + detail.expenses.bank, totals.cost);
+  assert.equal(
+    detail.activity.reduce((sum, slice) => sum + slice.amount, 0),
+    totals.revenue + totals.cost,
+  );
+  assert.equal(
+    detail.activity.find((slice) => slice.key === "income:Tiền khác")?.amount,
+    500000,
+  );
+  assert.equal(
+    detail.activity.find((slice) => slice.key === "expense:Sân bãi")?.amount,
+    300000,
+  );
   assert.deepEqual(overviewMonth(state, "2027-01").expenses, {
     cash: 0,
     bank: 0,
   });
+});
+test("activity pie groups cash and bank under the same category and excludes unknown legacy gross amounts", () => {
+  const state = createEmptyState();
+  state.entries = [
+    {
+      id: "cash",
+      kind: "income",
+      category: "Tiền khác",
+      description: "Cash",
+      amount: 300000,
+      date: "2026-12-01",
+      month: "2026-12",
+      paymentMethod: "cash",
+    },
+    {
+      id: "bank",
+      kind: "income",
+      category: "Tiền khác",
+      description: "Bank",
+      amount: 100000,
+      date: "2026-12-01",
+      month: "2026-12",
+      paymentMethod: "bank",
+    },
+    {
+      id: "legacy",
+      kind: "legacy_margin",
+      category: "Bán hàng",
+      description: "Unknown gross",
+      amount: 90000,
+      date: "",
+      month: "2026-12",
+    },
+  ];
+  const detail = overviewMonth(state, "2026-12");
+  assert.deepEqual(detail.activity, [
+    { key: "income:Tiền khác", label: "Thu · Tiền khác", amount: 400000 },
+  ]);
+  assert.deepEqual(detail.receipts, { cash: 300000, bank: 100000 });
+  assert.deepEqual(overviewMonth(state, "2027-01").activity, []);
 });
 test("monthly class roster respects join/leave months, retains unassigned learners and uses current class records", () => {
   const state = createEmptyState();

@@ -1,4 +1,5 @@
 import type { ClubState } from "./types";
+import { monthlyCategories } from "./financial-report";
 import {
   revenueByPaymentMethod,
   expenseByPaymentMethod,
@@ -28,6 +29,20 @@ export function overviewMonth(state: ClubState, period: string) {
     },
   ].filter((group) => group.students.length);
   return {
+    activity: monthlyCategories(entries, period)
+      .flatMap((group) => [
+        {
+          key: `income:${group.category}`,
+          label: `Thu · ${group.category}`,
+          amount: group.revenue,
+        },
+        {
+          key: `expense:${group.category}`,
+          label: `Chi · ${group.category}`,
+          amount: group.cost,
+        },
+      ])
+      .filter((slice) => slice.amount > 0),
     receipts: revenueByPaymentMethod(entries),
     expenses: expenseByPaymentMethod(entries),
     groups,

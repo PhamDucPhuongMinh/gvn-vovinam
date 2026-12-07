@@ -5,16 +5,26 @@ import { money, monthLabel } from "@/lib/utils";
 import { outstanding } from "@/lib/finance";
 import SortableTable from "./SortableTable";
 
-function PaymentPie({
+type Slice = { key: string; label: string; amount: number; color: string };
+function BreakdownPie({
   title,
-  values,
+  totalLabel,
+  slices,
+  description,
 }: {
   title: string;
-  values: { cash: number; bank: number };
+  totalLabel: string;
+  slices: Slice[];
+  description?: string;
 }) {
-  const total = values.cash + values.bank;
-  const cashPercent = total ? (values.cash / total) * 100 : 0;
-  const label = `${title}: Tiền mặt ${money(values.cash)}, Ngân hàng ${money(values.bank)}. Tổng ${money(total)}.`;
+  const total = slices.reduce((sum, slice) => sum + slice.amount, 0);
+  let position = 0;
+  const stops = slices.map((slice) => {
+    const start = position;
+    position += total ? (slice.amount / total) * 100 : 0;
+    return `${slice.color} ${start}% ${position}%`;
+  });
+  const label = `${title}: ${slices.map((slice) => `${slice.label} ${money(slice.amount)}`).join(", ")}. ${totalLabel} ${money(total)}.`;
   return (
     <article className="payment-pie-card">
       <h3>{title}</h3>
@@ -24,9 +34,7 @@ function PaymentPie({
             className="payment-pie"
             role="img"
             aria-label={label}
-            style={{
-              background: `conic-gradient(#0063cd 0% ${cashPercent}%, #d49721 ${cashPercent}% 100%)`,
-            }}
+            style={{ background: `conic-gradient(${stops.join(", ")})` }}
           />
         ) : (
           <div
@@ -36,22 +44,25 @@ function PaymentPie({
           />
         )}
         <div>
+          <small className="muted">{totalLabel}</small>
+          <br />
           <strong>{money(total)}</strong>
           <ul className="payment-pie-legend">
-            <li>
-              <i className="cash" />
-              Tiền mặt <b>{money(values.cash)}</b>
-              <small>{total ? cashPercent.toFixed(1) : 0}%</small>
-            </li>
-            <li>
-              <i className="bank" />
-              Ngân hàng <b>{money(values.bank)}</b>
-              <small>{total ? (100 - cashPercent).toFixed(1) : 0}%</small>
-            </li>
+            {slices.map((slice) => (
+              <li key={slice.key}>
+                <i style={{ background: slice.color }} />
+                {slice.label}
+                <b>{money(slice.amount)}</b>
+                <small>
+                  {total ? ((slice.amount / total) * 100).toFixed(1) : 0}%
+                </small>
+              </li>
+            ))}
           </ul>
           {!total && <p className="muted">Chưa có giao dịch trong tháng.</p>}
         </div>
       </div>
+      {description && <p className="chart-foot">{description}</p>}
     </article>
   );
 }
@@ -77,13 +88,41 @@ export default function OverviewMonthDetails({
       </div>
       <div className="panel-body">
         <div className="payment-pie-grid">
-          <PaymentPie
-            title="Tiền thu theo hình thức"
-            values={detail.receipts}
+          <BreakdownPie
+            title="Thu–chi theo loại khoản"
+            totalLabel="Tổng tiền thu + tiền chi"
+            slices={detail.activity.map((slice, index) => ({
+              ...slice,
+              color: [
+                "#0063cd",
+                "#d49721",
+                "#17815d",
+                "#bd4056",
+                "#7756b3",
+                "#148b9b",
+                "#b86b39",
+                "#6a7b2b",
+              ][index % 8],
+            }))}
+            description="Mỗi phần là một loại khoản thu hoặc chi; tỷ trọng tính trên tổng thu cộng tổng chi, không phải lợi nhuận."
           />
-          <PaymentPie
-            title="Tiền chi theo hình thức"
-            values={detail.expenses}
+          <BreakdownPie
+            title="Tiền thu theo hình thức"
+            totalLabel="Tổng tiền thu"
+            slices={[
+              {
+                key: "cash",
+                label: "Tiền mặt",
+                amount: detail.receipts.cash,
+                color: "#0063cd",
+              },
+              {
+                key: "bank",
+                label: "Ngân hàng",
+                amount: detail.receipts.bank,
+                color: "#d49721",
+              },
+            ]}
           />
         </div>
         <p className="chart-foot">

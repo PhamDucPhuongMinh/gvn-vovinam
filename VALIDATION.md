@@ -57,6 +57,8 @@ The supplied production log showed a successful Next.js build followed by upload
 ## Overview monthly drill-down
 
 - Financial columns now control the shared report month, including click and Enter/Space; the chart window stays anchored until the top datepicker changes it. The detail link scrolls to the month detail section.
-- Monthly detail shows separate receipt and expense pies, including amounts and percentages for cash/bank, plus sortable class-grouped student lists. Enrollment/leaving months determine inclusion; class membership is explicitly current-profile data, not a historical snapshot.
+- Monthly detail shows one pie by receipt/expense category and a second pie for receipts by cash/bank, including amounts and percentages, plus sortable class-grouped student lists. Enrollment/leaving months determine inclusion; class membership is explicitly current-profile data, not a historical snapshot.
 - Browser QA with synthetic data verified November selection from a December chart updates the datepicker, detail totals/pies and excludes the December enrollee. Changing the datepicker back restores December values and both learners. Empty expense data renders an explicit empty state. No database writes were made and the temporary route was removed.
 - Regression cases reconcile receipt/cost splits to financial totals, including combined sales, purchases, voids, accounting periods, missing method defaults and roster join/leave boundaries.
+
+- Corrected pie browser QA: synthetic receipts of 400,000 VND and costs of 150,000 VND produce a category pie totaling 550,000 VND; the receipt-method pie totals 400,000 VND with 75% cash and 25% bank. The temporary preview route was removed; no database writes were made. Regression suite: 58 tests passed, including category reconciliation and exclusion of unknown legacy gross amounts.
