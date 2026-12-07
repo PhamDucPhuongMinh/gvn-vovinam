@@ -28,20 +28,21 @@ export function overviewMonth(state: ClubState, period: string) {
       ),
     },
   ].filter((group) => group.students.length);
+  const categories = monthlyCategories(entries, period);
   return {
-    activity: monthlyCategories(entries, period)
-      .flatMap((group) => [
-        {
-          key: `income:${group.category}`,
-          label: `Thu · ${group.category}`,
-          amount: group.revenue,
-        },
-        {
-          key: `expense:${group.category}`,
-          label: `Chi · ${group.category}`,
-          amount: group.cost,
-        },
-      ])
+    incomeCategories: categories
+      .map((group) => ({
+        key: group.category,
+        label: group.category,
+        amount: group.revenue,
+      }))
+      .filter((slice) => slice.amount > 0),
+    expenseCategories: categories
+      .map((group) => ({
+        key: group.category,
+        label: group.category,
+        amount: group.cost,
+      }))
       .filter((slice) => slice.amount > 0),
     receipts: revenueByPaymentMethod(entries),
     expenses: expenseByPaymentMethod(entries),

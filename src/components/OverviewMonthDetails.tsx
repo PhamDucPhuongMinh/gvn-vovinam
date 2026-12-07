@@ -88,24 +88,37 @@ export default function OverviewMonthDetails({
       </div>
       <div className="panel-body">
         <div className="payment-pie-grid">
-          <BreakdownPie
-            title="Thu–chi theo loại khoản"
-            totalLabel="Tổng tiền thu + tiền chi"
-            slices={detail.activity.map((slice, index) => ({
-              ...slice,
-              color: [
-                "#0063cd",
-                "#d49721",
-                "#17815d",
-                "#bd4056",
-                "#7756b3",
-                "#148b9b",
-                "#b86b39",
-                "#6a7b2b",
-              ][index % 8],
-            }))}
-            description="Mỗi phần là một loại khoản thu hoặc chi; tỷ trọng tính trên tổng thu cộng tổng chi, không phải lợi nhuận."
-          />
+          {[
+            {
+              title: "Thu theo loại khoản",
+              totalLabel: "Tổng tiền thu",
+              slices: detail.incomeCategories,
+            },
+            {
+              title: "Chi theo loại khoản",
+              totalLabel: "Tổng tiền chi",
+              slices: detail.expenseCategories,
+            },
+          ].map((chart) => (
+            <BreakdownPie
+              key={chart.title}
+              title={chart.title}
+              totalLabel={chart.totalLabel}
+              slices={chart.slices.map((slice, index) => ({
+                ...slice,
+                color: [
+                  "#0063cd",
+                  "#d49721",
+                  "#17815d",
+                  "#bd4056",
+                  "#7756b3",
+                  "#148b9b",
+                  "#b86b39",
+                  "#6a7b2b",
+                ][index % 8],
+              }))}
+            />
+          ))}
           <BreakdownPie
             title="Tiền thu theo hình thức"
             totalLabel="Tổng tiền thu"

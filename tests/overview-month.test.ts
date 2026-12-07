@@ -74,15 +74,19 @@ test("monthly pie totals match income and costs, including purchases, combined s
   assert.equal(detail.receipts.cash + detail.receipts.bank, totals.revenue);
   assert.equal(detail.expenses.cash + detail.expenses.bank, totals.cost);
   assert.equal(
-    detail.activity.reduce((sum, slice) => sum + slice.amount, 0),
-    totals.revenue + totals.cost,
+    detail.expenseCategories.reduce((sum, slice) => sum + slice.amount, 0),
+    totals.cost,
   );
   assert.equal(
-    detail.activity.find((slice) => slice.key === "income:Tiền khác")?.amount,
+    detail.incomeCategories.reduce((sum, slice) => sum + slice.amount, 0),
+    totals.revenue,
+  );
+  assert.equal(
+    detail.incomeCategories.find((slice) => slice.key === "Tiền khác")?.amount,
     500000,
   );
   assert.equal(
-    detail.activity.find((slice) => slice.key === "expense:Sân bãi")?.amount,
+    detail.expenseCategories.find((slice) => slice.key === "Sân bãi")?.amount,
     300000,
   );
   assert.deepEqual(overviewMonth(state, "2027-01").expenses, {
@@ -90,7 +94,7 @@ test("monthly pie totals match income and costs, including purchases, combined s
     bank: 0,
   });
 });
-test("activity pie groups cash and bank under the same category and excludes unknown legacy gross amounts", () => {
+test("income category pie groups cash and bank under the same category and excludes unknown legacy gross amounts", () => {
   const state = createEmptyState();
   state.entries = [
     {
@@ -124,11 +128,12 @@ test("activity pie groups cash and bank under the same category and excludes unk
     },
   ];
   const detail = overviewMonth(state, "2026-12");
-  assert.deepEqual(detail.activity, [
-    { key: "income:Tiền khác", label: "Thu · Tiền khác", amount: 400000 },
+  assert.deepEqual(detail.incomeCategories, [
+    { key: "Tiền khác", label: "Tiền khác", amount: 400000 },
   ]);
+  assert.deepEqual(detail.expenseCategories, []);
   assert.deepEqual(detail.receipts, { cash: 300000, bank: 100000 });
-  assert.deepEqual(overviewMonth(state, "2027-01").activity, []);
+  assert.deepEqual(overviewMonth(state, "2027-01").incomeCategories, []);
 });
 test("monthly class roster respects join/leave months, retains unassigned learners and uses current class records", () => {
   const state = createEmptyState();

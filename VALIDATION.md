@@ -62,3 +62,9 @@ The supplied production log showed a successful Next.js build followed by upload
 - Regression cases reconcile receipt/cost splits to financial totals, including combined sales, purchases, voids, accounting periods, missing method defaults and roster join/leave boundaries.
 
 - Corrected pie browser QA: synthetic receipts of 400,000 VND and costs of 150,000 VND produce a category pie totaling 550,000 VND; the receipt-method pie totals 400,000 VND with 75% cash and 25% bank. The temporary preview route was removed; no database writes were made. Regression suite: 58 tests passed, including category reconciliation and exclusion of unknown legacy gross amounts.
+
+## Separate income and expense category pies
+
+- Monthly overview now shows three pies: income by category, expenses by category, and receipts by cash/bank. Each category pie calculates percentages against its own total.
+- Regression checks reconcile the two category totals independently to revenue and costs, including combined sales costs, voided transactions and legacy records without gross amounts.
+- Three-column desktop layout stacks the cards at widths of 1100px or below.
